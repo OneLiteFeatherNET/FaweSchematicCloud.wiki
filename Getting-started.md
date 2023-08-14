@@ -23,7 +23,7 @@ services:
     ports:
       -  3000:3000
     volumes:
-      - ./data:/usr/src/app/data
+      - ./data:/app/data
     environment:
       - LOG_LEVEL=DEBUG
 ```
