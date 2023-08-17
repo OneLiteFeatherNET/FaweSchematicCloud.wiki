@@ -55,11 +55,16 @@ server {
     server_name  localhost;
 
     client_max_body_size 100M; # Schematic uplaod size
-
+    root   /usr/share/nginx/html;
+    index index.html;
     location / {
-        root   /usr/share/nginx/html;
-        try_files $uri $uri/ /index.html;
+      try_files $uri $uri.html $uri/ =404;
     }
+
+    error_page 404 /404.html;
+  location = /404.html {
+      internal;
+  }
 }
 ```
 7. Put follwing content into config.json from web
